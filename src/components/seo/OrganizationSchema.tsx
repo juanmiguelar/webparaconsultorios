@@ -1,14 +1,19 @@
 import { siteConfig } from "@/config/site";
-import { faqs } from "@/lib/faq-data";
 
-function organizationSchema() {
-  return {
+/**
+ * ProfessionalService, not LocalBusiness: we don't have a public physical
+ * address to publish, and LocalBusiness without one means inventing data.
+ * Switch this to LocalBusiness once siteConfig gains a real address.
+ */
+export function OrganizationSchema() {
+  const schema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
+    telephone: `+${siteConfig.whatsapp.number}`,
     areaServed: {
       "@type": "Country",
       name: "Costa Rica",
@@ -27,35 +32,11 @@ function organizationSchema() {
       ),
     })),
   };
-}
-
-function faqSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-}
-
-export function JsonLd() {
-  const schemas = [organizationSchema(), faqSchema()];
 
   return (
-    <>
-      {schemas.map((schema, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
-      ))}
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
   );
 }

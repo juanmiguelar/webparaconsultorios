@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Activity,
   Apple,
@@ -7,18 +8,19 @@ import {
   Smile,
   Stethoscope,
 } from "lucide-react";
+import { seoPages } from "@/config/seo-pages";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const audiences = [
-  { icon: Smile, label: "Odontología" },
-  { icon: Brain, label: "Psicología" },
-  { icon: Stethoscope, label: "Medicina" },
-  { icon: Activity, label: "Fisioterapia" },
-  { icon: Apple, label: "Nutrición" },
-  { icon: Stethoscope, label: "Especialistas" },
-  { icon: Building2, label: "Clínicas pequeñas" },
-  { icon: MoreHorizontal, label: "Otros consultorios" },
+  { icon: Smile, label: "Odontología", href: seoPages.dentistas.path },
+  { icon: Brain, label: "Psicología", href: seoPages.psicologos.path },
+  { icon: Stethoscope, label: "Medicina", href: seoPages.consultorios.path },
+  { icon: Activity, label: "Fisioterapia", href: seoPages.fisioterapeutas.path },
+  { icon: Apple, label: "Nutrición", href: seoPages.nutricionistas.path },
+  { icon: Stethoscope, label: "Especialistas", href: seoPages.consultorios.path },
+  { icon: Building2, label: "Clínicas pequeñas", href: seoPages.consultorios.path },
+  { icon: MoreHorizontal, label: "Otros consultorios", href: seoPages.consultorios.path },
 ];
 
 export function Audiences() {
@@ -32,16 +34,17 @@ export function Audiences() {
         />
 
         <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {audiences.map(({ icon: Icon, label }) => (
-            <div
+          {audiences.map(({ icon: Icon, label, href }) => (
+            <Link
               key={label}
-              className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 px-4 py-8 text-center transition-colors hover:border-teal-200 hover:bg-teal-50/40"
+              href={href}
+              className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 px-4 py-8 text-center transition-colors hover:border-teal-200 hover:bg-teal-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
             >
               <span className="flex size-12 items-center justify-center rounded-full bg-navy-50">
                 <Icon className="size-5 text-navy-800" aria-hidden="true" />
               </span>
               <span className="text-sm font-semibold text-navy-950">{label}</span>
-            </div>
+            </Link>
           ))}
         </div>
 

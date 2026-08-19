@@ -27,12 +27,12 @@ export const siteConfig = {
   },
 
   nav: [
-    { label: "Inicio", href: "#inicio" },
-    { label: "Beneficios", href: "#beneficios" },
-    { label: "Cómo funciona", href: "#como-funciona" },
-    { label: "Para quién es", href: "#para-quien" },
-    { label: "Nosotros", href: "#nosotros" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Inicio", href: "/#inicio" },
+    { label: "Servicios", href: "/paginas-web-consultorios" },
+    { label: "Beneficios", href: "/#beneficios" },
+    { label: "Cómo funciona", href: "/#como-funciona" },
+    { label: "Nosotros", href: "/#nosotros" },
+    { label: "FAQ", href: "/#faq" },
   ] satisfies NavLink[],
 
   founders: [

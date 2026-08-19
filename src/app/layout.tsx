@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { siteConfig } from "@/config/site";
+import { seoPages } from "@/config/seo-pages";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { WhatsAppFloatingButton } from "@/components/ui/WhatsAppFloatingButton";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { StickyWhatsApp } from "@/components/ui/StickyWhatsApp";
+import { OrganizationSchema } from "@/components/seo/OrganizationSchema";
 import "./globals.css";
 
 const inter = Inter({
@@ -19,8 +21,8 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const title = "WebParaConsultorios | Páginas web para consultorios en Costa Rica";
-const description = siteConfig.description;
+const { title, description } = seoPages.home;
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -59,17 +61,21 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-CR" className={`${inter.variable} ${manrope.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
-        <JsonLd />
+        <OrganizationSchema />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-        <WhatsAppFloatingButton />
+        <StickyWhatsApp />
+        {gaMeasurementId ? <GoogleAnalytics gaId={gaMeasurementId} /> : null}
       </body>
     </html>
   );

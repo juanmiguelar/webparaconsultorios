@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Code,
   FileSearch,
@@ -7,6 +8,7 @@ import {
   Share2,
   Smartphone,
 } from "lucide-react";
+import { seoPages } from "@/config/seo-pages";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -50,6 +52,15 @@ export function SeoSection() {
           página técnicamente bien construida establece una base sólida para mejorar la
           presencia digital del consultorio.
         </p>
+
+        <div className="mt-6 flex justify-center">
+          <Link
+            href={seoPages.seo.path}
+            className="text-sm font-semibold text-teal-700 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 rounded-sm"
+          >
+            Ver el detalle de SEO para consultorios
+          </Link>
+        </div>
       </Container>
     </section>
   );

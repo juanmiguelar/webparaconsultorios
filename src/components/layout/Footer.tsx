@@ -1,13 +1,25 @@
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { seoPages, specialtyPages } from "@/config/seo-pages";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { capitalize } from "@/lib/text";
 import { Container } from "@/components/ui/Container";
 import { LinkedInIcon } from "@/components/ui/icons";
 
 const footerLinks = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Beneficios", href: "#beneficios" },
-  { label: "Nosotros", href: "#nosotros" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Inicio", href: "/#inicio" },
+  { label: "Beneficios", href: "/#beneficios" },
+  { label: "Nosotros", href: "/#nosotros" },
+  { label: "FAQ", href: "/#faq" },
+];
+
+const serviceLinks = [
+  { label: "Páginas web para consultorios", href: seoPages.consultorios.path },
+  ...specialtyPages.map((page) => ({
+    label: capitalize(page.primaryTopic),
+    href: page.path,
+  })),
+  { label: "SEO para consultorios", href: seoPages.seo.path },
 ];
 
 export function Footer() {
@@ -16,8 +28,8 @@ export function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-navy-950 text-slate-300">
       <Container className="py-12">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-2">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="sm:col-span-2 lg:col-span-2">
             <div className="flex items-center gap-2">
               <span
                 aria-hidden="true"
@@ -37,17 +49,35 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
+              Servicios
+            </h3>
+            <ul className="mt-4 space-y-3">
+              {serviceLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-sm"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
               Navegación
             </h3>
             <ul className="mt-4 space-y-3">
               {footerLinks.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-sm"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -25,7 +25,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between sm:h-20">
         <Link
-          href="#inicio"
+          href="/#inicio"
           className="flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
           onClick={() => setIsMenuOpen(false)}
         >
@@ -45,13 +45,13 @@ export function Header() {
           className="hidden items-center gap-8 lg:flex"
         >
           {siteConfig.nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-sm font-medium text-slate-600 transition-colors hover:text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:rounded-sm"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -77,14 +77,14 @@ export function Header() {
       >
         <Container className="flex flex-col gap-1 py-4">
           {siteConfig.nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               onClick={() => setIsMenuOpen(false)}
               className="rounded-lg px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <div className="mt-2 px-3">
             <WhatsAppButton
