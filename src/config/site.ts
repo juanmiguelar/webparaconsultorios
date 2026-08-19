@@ -1,0 +1,53 @@
+export type NavLink = {
+  label: string;
+  href: string;
+};
+
+export type Founder = {
+  name: string;
+  role: string;
+  bio: string;
+  linkedin: string;
+};
+
+export const siteConfig = {
+  name: "WebParaConsultorios",
+  tagline: "Páginas web profesionales para consultorios en Costa Rica",
+  description:
+    "Creamos páginas web profesionales para consultorios, dentistas, psicólogos y profesionales de la salud en Costa Rica. Mejora tu presencia digital y facilita que nuevos pacientes te encuentren.",
+  country: "Costa Rica",
+  locale: "es-CR",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://webparaconsultorios.com",
+
+  whatsapp: {
+    number: "50684590688",
+    message:
+      "Hola, vi WebParaConsultorios y me gustaría cotizar una página web para mi consultorio.",
+  },
+
+  nav: [
+    { label: "Inicio", href: "#inicio" },
+    { label: "Beneficios", href: "#beneficios" },
+    { label: "Cómo funciona", href: "#como-funciona" },
+    { label: "Para quién es", href: "#para-quien" },
+    { label: "Nosotros", href: "#nosotros" },
+    { label: "FAQ", href: "#faq" },
+  ] satisfies NavLink[],
+
+  founders: [
+    {
+      name: "Kenneth Sanabria Vargas",
+      role: "Co-fundador",
+      bio: "Profesional en informática con experiencia trabajando en diferentes industrias y proyectos internacionales.",
+      linkedin: "https://www.linkedin.com/in/kennethsvfox/",
+    },
+    {
+      name: "Juan Miguel Arias Mejías",
+      role: "Co-fundador",
+      bio: "Profesional en informática con experiencia trabajando en diferentes industrias y proyectos internacionales.",
+      linkedin: "https://www.linkedin.com/in/juan-miguel-arias/",
+    },
+  ] satisfies Founder[],
+};
+
+export type SiteConfig = typeof siteConfig;

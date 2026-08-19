@@ -1,0 +1,56 @@
+import {
+  Activity,
+  Apple,
+  Brain,
+  Building2,
+  MoreHorizontal,
+  Smile,
+  Stethoscope,
+} from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+
+const audiences = [
+  { icon: Smile, label: "Odontología" },
+  { icon: Brain, label: "Psicología" },
+  { icon: Stethoscope, label: "Medicina" },
+  { icon: Activity, label: "Fisioterapia" },
+  { icon: Apple, label: "Nutrición" },
+  { icon: Stethoscope, label: "Especialistas" },
+  { icon: Building2, label: "Clínicas pequeñas" },
+  { icon: MoreHorizontal, label: "Otros consultorios" },
+];
+
+export function Audiences() {
+  return (
+    <section id="para-quien" className="bg-white py-20 sm:py-28">
+      <Container>
+        <SectionHeading
+          eyebrow="Para quién es"
+          title="Hecho para profesionales de la salud"
+          description="Adaptamos el contenido y la estructura del sitio a la forma en que cada especialidad presenta su trabajo."
+        />
+
+        <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {audiences.map(({ icon: Icon, label }) => (
+            <div
+              key={label}
+              className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 px-4 py-8 text-center transition-colors hover:border-teal-200 hover:bg-teal-50/40"
+            >
+              <span className="flex size-12 items-center justify-center rounded-full bg-navy-50">
+                <Icon className="size-5 text-navy-800" aria-hidden="true" />
+              </span>
+              <span className="text-sm font-semibold text-navy-950">{label}</span>
+            </div>
+          ))}
+        </div>
+
+        <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-slate-500">
+          WebParaConsultorios es una empresa de tecnología. No brindamos asesoría médica
+          ni formamos parte del equipo clínico de los consultorios con los que
+          trabajamos.
+        </p>
+      </Container>
+    </section>
+  );
+}
