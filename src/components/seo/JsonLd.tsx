@@ -22,7 +22,9 @@ function organizationSchema() {
     founder: siteConfig.founders.map((founder) => ({
       "@type": "Person",
       name: founder.name,
-      sameAs: [founder.linkedin],
+      sameAs: [founder.linkedin, founder.website].filter(
+        (value): value is string => Boolean(value)
+      ),
     })),
   };
 }

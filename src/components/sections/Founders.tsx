@@ -1,3 +1,4 @@
+import { Globe } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -33,15 +34,28 @@ export function Founders() {
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 {founder.bio}
               </p>
-              <a
-                href={founder.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-teal-600"
-              >
-                <LinkedInIcon className="size-4" aria-hidden="true" />
-                Ver LinkedIn
-              </a>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={founder.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-teal-600"
+                >
+                  <LinkedInIcon className="size-4" aria-hidden="true" />
+                  Ver LinkedIn
+                </a>
+                {founder.website ? (
+                  <a
+                    href={founder.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-teal-600"
+                  >
+                    <Globe className="size-4" aria-hidden="true" />
+                    Ver sitio web
+                  </a>
+                ) : null}
+              </div>
             </div>
           ))}
         </div>

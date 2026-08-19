@@ -8,6 +8,7 @@ export type Founder = {
   role: string;
   bio: string;
   linkedin: string;
+  website?: string;
 };
 
 export const siteConfig = {
@@ -38,14 +39,16 @@ export const siteConfig = {
     {
       name: "Kenneth Sanabria Vargas",
       role: "Co-fundador",
-      bio: "Profesional en informática con experiencia trabajando en diferentes industrias y proyectos internacionales.",
+      bio: "Fullstack developer con experiencia en JavaScript, TypeScript y Golang, trabajando en equipos y proyectos internacionales.",
       linkedin: "https://www.linkedin.com/in/kennethsvfox/",
+      website: "https://kenfoxfire.github.io/Portafolio/",
     },
     {
       name: "Juan Miguel Arias Mejías",
       role: "Co-fundador",
-      bio: "Profesional en informática con experiencia trabajando en diferentes industrias y proyectos internacionales.",
+      bio: "Software developer con más de 9 años de experiencia en desarrollo backend y plataformas en la nube, especializado en Golang, trabajando en equipos y proyectos internacionales.",
       linkedin: "https://www.linkedin.com/in/juan-miguel-arias/",
+      website: "https://www.juanmiguel.dev/",
     },
   ] satisfies Founder[],
 };
