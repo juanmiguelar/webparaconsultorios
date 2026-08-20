@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, Home, MapPinned } from "lucide-react";
 import { seoPages } from "@/config/seo-pages";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 import { fisioterapeutasFaqs } from "@/lib/faq-data";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArticleSection } from "@/components/ui/ArticleSection";
+import { Container } from "@/components/ui/Container";
 import { KeyTakeaways } from "@/components/ui/KeyTakeaways";
 import { InlineFAQ } from "@/components/ui/InlineFAQ";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
@@ -36,11 +36,11 @@ export default function FisioterapeutasPage() {
           />
         </div>
 
-        <h1 className="mt-6 max-w-3xl font-display text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl">
+        <h1 className="mt-6 max-w-3xl font-display text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
           {page.h1}
         </h1>
 
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-700">
           Alguien con una lesión o molestia suele buscar fisioterapia con cierta urgencia. Una
           página clara sobre tus servicios, ubicación y disponibilidad puede ser la diferencia
           entre que te escriba a ti o al siguiente resultado de la búsqueda.
@@ -67,11 +67,11 @@ export default function FisioterapeutasPage() {
         </div>
       </ArticleSection>
 
-      <ArticleSection tone="slate">
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
+      <ArticleSection tone="surface">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
           Qué necesita la web de un consultorio de fisioterapia
         </h2>
-        <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
+        <p className="mt-4 max-w-2xl leading-relaxed text-ink-700">
           Muchos pacientes llegan a fisioterapia por indicación médica o después de una lesión.
           Quieren saber rápido si tratas el tipo de problema que tienen, dónde queda tu consultorio
           y si pueden escribirte directamente para coordinar.
@@ -79,17 +79,17 @@ export default function FisioterapeutasPage() {
       </ArticleSection>
 
       <ArticleSection>
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
           Qué puede incluir la página
         </h2>
         <div
           role="region"
           aria-label="Servicios de fisioterapia y qué mostrar en la página"
           tabIndex={0}
-          className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+          className="mt-6 overflow-x-auto border border-line bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-700"
         >
           <table className="w-full min-w-[480px] text-left text-sm">
-            <thead className="bg-slate-100 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-line text-xs font-semibold uppercase tracking-wide text-ink-600">
               <tr>
                 <th scope="col" className="px-4 py-3">
                   Servicio
@@ -99,7 +99,7 @@ export default function FisioterapeutasPage() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {[
                 ["Rehabilitación deportiva", "Tipos de lesión que tratas y equipo disponible."],
                 ["Terapia manual", "Enfoque de trabajo y duración aproximada de sesión."],
@@ -107,10 +107,10 @@ export default function FisioterapeutasPage() {
                 ["Atención a domicilio", "Zonas de cobertura y cómo se coordina la visita."],
               ].map(([service, detail]) => (
                 <tr key={service}>
-                  <th scope="row" className="px-4 py-3 font-medium text-navy-900">
+                  <th scope="row" className="px-4 py-3 font-medium text-ink-900">
                     {service}
                   </th>
-                  <td className="px-4 py-3 text-slate-600">{detail}</td>
+                  <td className="px-4 py-3 text-ink-700">{detail}</td>
                 </tr>
               ))}
             </tbody>
@@ -118,33 +118,33 @@ export default function FisioterapeutasPage() {
         </div>
       </ArticleSection>
 
-      <ArticleSection tone="slate">
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">Beneficios</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <MapPinned className="size-5 text-teal-700" aria-hidden="true" />
-            <h3 className="mt-3 font-display text-base font-semibold text-navy-950">
+      <ArticleSection tone="surface">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
+          Beneficios
+        </h2>
+        <div className="mt-6 grid gap-8 divide-y divide-line border-t border-b border-line sm:grid-cols-2 sm:divide-y-0">
+          <div className="py-5 sm:py-0">
+            <h3 className="font-display text-base font-semibold text-ink-950">
               Ubicación y cobertura claras
             </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+            <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-ink-700">
               Si atiendes en consultorio, un mapa ayuda a que te encuentren. Si te desplazas, puedes
               indicar tu zona de cobertura.
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <Home className="size-5 text-teal-700" aria-hidden="true" />
-            <h3 className="mt-3 font-display text-base font-semibold text-navy-950">
+          <div className="py-5 sm:py-0">
+            <h3 className="font-display text-base font-semibold text-ink-950">
               Modalidad a domicilio explicada
             </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+            <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-ink-700">
               Si ofreces atención a domicilio, la página puede explicar cómo se coordina, sin
               necesidad de que el paciente pregunte por WhatsApp desde cero.
             </p>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <p className="text-sm text-slate-600">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border border-line bg-canvas p-5">
+          <p className="text-sm text-ink-700">
             ¿Quieres una página así para tu consultorio de fisioterapia?
           </p>
           <WhatsAppButton
@@ -157,10 +157,10 @@ export default function FisioterapeutasPage() {
       </ArticleSection>
 
       <ArticleSection>
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
           Qué puede incluir la página
         </h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-6 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
           {[
             "Servicios y tipos de terapia que ofreces",
             "Información sobre equipo o instalaciones",
@@ -169,22 +169,21 @@ export default function FisioterapeutasPage() {
             "Botón de WhatsApp para agendar cita",
             "Preguntas frecuentes sobre el proceso",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-teal-700" aria-hidden="true" />
-              <span>{item}</span>
+            <li key={item} className="border-t border-line py-2.5 text-sm text-ink-800">
+              {item}
             </li>
           ))}
         </ul>
       </ArticleSection>
 
-      <ArticleSection tone="slate">
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
+      <ArticleSection tone="surface">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
           Presencia en Google
         </h2>
-        <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
+        <p className="mt-4 max-w-2xl leading-relaxed text-ink-700">
           Construimos la página con buenas prácticas técnicas de SEO local, útiles para búsquedas
           como &ldquo;fisioterapia cerca de mí&rdquo;. No prometemos posiciones específicas; más detalle en{" "}
-          <Link href={seoPages.seo.path} className="font-medium text-teal-700 underline hover:text-teal-800">
+          <Link href={seoPages.seo.path} className="font-medium text-accent-700 underline hover:text-accent-800">
             SEO para consultorios
           </Link>
           .
@@ -192,20 +191,20 @@ export default function FisioterapeutasPage() {
       </ArticleSection>
 
       <ArticleSection>
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
           Preguntas frecuentes
         </h2>
-        <div className="mt-6 max-w-3xl">
+        <div className="mt-6 max-w-2xl">
           <InlineFAQ items={fisioterapeutasFaqs} />
         </div>
       </ArticleSection>
 
-      <ArticleSection tone="slate">
-        <div className="rounded-3xl bg-navy-950 p-8 text-center sm:p-12">
-          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+      <section className="bg-ink-950 py-16 sm:py-20">
+        <Container className="text-center">
+          <h2 className="font-display text-2xl font-semibold text-canvas sm:text-3xl">
             Facilita que tus pacientes te encuentren
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-slate-300">
+          <p className="mx-auto mt-3 max-w-xl text-line">
             Cuéntanos qué servicios ofreces y armamos una página adecuada para tu consultorio.
           </p>
           <div className="mt-6 flex justify-center">
@@ -216,11 +215,11 @@ export default function FisioterapeutasPage() {
               size="lg"
             />
           </div>
-        </div>
-      </ArticleSection>
+        </Container>
+      </section>
 
-      <ArticleSection>
-        <h2 className="font-display text-xl font-bold text-navy-950">Páginas relacionadas</h2>
+      <ArticleSection tone="surface">
+        <h2 className="font-display text-xl font-semibold text-ink-950">Páginas relacionadas</h2>
         <div className="mt-6">
           <RelatedLinks
             links={[

@@ -6,11 +6,15 @@ import { capitalize } from "@/lib/text";
 import { Container } from "@/components/ui/Container";
 import { LinkedInIcon } from "@/components/ui/icons";
 
-const footerLinks = [
+const companyLinks = [
   { label: "Inicio", href: "/#inicio" },
-  { label: "Beneficios", href: "/#beneficios" },
   { label: "Nosotros", href: "/#nosotros" },
   { label: "FAQ", href: "/#faq" },
+];
+
+const legalLinks = [
+  { label: "Política de privacidad", href: "/politica-privacidad" },
+  { label: "Términos de uso", href: "/terminos" },
 ];
 
 const serviceLinks = [
@@ -19,44 +23,33 @@ const serviceLinks = [
     label: capitalize(page.primaryTopic),
     href: page.path,
   })),
-  { label: "SEO para consultorios", href: seoPages.seo.path },
 ];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-navy-950 text-slate-300">
-      <Container className="py-12">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="sm:col-span-2 lg:col-span-2">
-            <div className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="flex size-9 items-center justify-center rounded-lg bg-white/10 text-sm font-bold text-white"
-              >
-                W+
-              </span>
-              <span className="font-display text-lg font-bold text-white">
-                {siteConfig.name}
-              </span>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              Páginas web profesionales para consultorios y profesionales de la salud en
-              Costa Rica.
+    <footer className="border-t border-line bg-surface">
+      <Container className="py-14">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <span className="font-display text-lg font-semibold text-ink-950">
+              {siteConfig.name}
+            </span>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-700">
+              Páginas web para consultorios y profesionales de la salud en Costa
+              Rica.
             </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
-              Servicios
-            </h3>
-            <ul className="mt-4 space-y-3">
+            <h3 className="text-sm font-semibold text-ink-950">Servicios</h3>
+            <ul className="mt-4 space-y-2.5">
               {serviceLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-sm"
+                    className="text-sm text-ink-700 transition-colors hover:text-ink-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-700 rounded-sm"
                   >
                     {link.label}
                   </Link>
@@ -66,34 +59,24 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
-              Navegación
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {footerLinks.map((link) => (
+            <h3 className="text-sm font-semibold text-ink-950">Empresa</h3>
+            <ul className="mt-4 space-y-2.5">
+              {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-sm"
+                    className="text-sm text-ink-700 transition-colors hover:text-ink-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-700 rounded-sm"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
-              Contacto
-            </h3>
-            <ul className="mt-4 space-y-3">
               <li>
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-sm"
+                  className="text-sm text-ink-700 transition-colors hover:text-ink-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-700 rounded-sm"
                 >
                   WhatsApp
                 </a>
@@ -104,18 +87,34 @@ export function Footer() {
                     href={founder.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-sm"
+                    className="inline-flex items-center gap-1.5 text-sm text-ink-700 transition-colors hover:text-ink-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-700 rounded-sm"
                   >
-                    <LinkedInIcon className="size-4" aria-hidden="true" />
+                    <LinkedInIcon className="size-3.5" aria-hidden="true" />
                     LinkedIn de {founder.name.split(" ")[0]}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
+
+          <div>
+            <h3 className="text-sm font-semibold text-ink-950">Legal</h3>
+            <ul className="mt-4 space-y-2.5">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-ink-700 transition-colors hover:text-ink-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-700 rounded-sm"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-sm text-ink-700 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} {siteConfig.name}
           </p>

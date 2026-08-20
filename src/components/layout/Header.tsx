@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { Container } from "@/components/ui/Container";
+import { MenuIcon, CloseIcon } from "@/components/ui/icons";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -22,20 +22,20 @@ export function Header() {
   }, [isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line bg-canvas">
       <Container className="flex h-16 items-center justify-between sm:h-20">
         <Link
           href="/#inicio"
-          className="flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+          className="flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-700"
           onClick={() => setIsMenuOpen(false)}
         >
           <span
             aria-hidden="true"
-            className="flex size-9 items-center justify-center rounded-lg bg-navy-900 text-sm font-bold text-white"
+            className="flex size-9 items-center justify-center bg-ink-900 text-sm font-semibold text-canvas"
           >
             W+
           </span>
-          <span className="font-display text-lg font-bold text-navy-950">
+          <span className="font-display text-lg font-semibold text-ink-950">
             {siteConfig.name}
           </span>
         </Link>
@@ -48,7 +48,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:rounded-sm"
+              className="text-sm font-medium text-ink-700 transition-colors hover:text-ink-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-700 focus-visible:rounded-sm"
             >
               {item.label}
             </Link>
@@ -56,24 +56,28 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:block">
-          <WhatsAppButton label="Cotizar por WhatsApp" source="header" />
+          <WhatsAppButton label="Cotizar por WhatsApp" source="header" size="md" />
         </div>
 
         <button
           type="button"
-          className="flex size-11 items-center justify-center rounded-lg text-navy-900 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 lg:hidden"
+          className="flex size-11 items-center justify-center text-ink-900 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-700 lg:hidden"
           aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-nav"
           onClick={() => setIsMenuOpen((open) => !open)}
         >
-          {isMenuOpen ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
+          {isMenuOpen ? (
+            <CloseIcon className="size-6" aria-hidden="true" />
+          ) : (
+            <MenuIcon className="size-6" aria-hidden="true" />
+          )}
         </button>
       </Container>
 
       <div
         id="mobile-nav"
-        className={`lg:hidden ${isMenuOpen ? "block" : "hidden"} border-t border-slate-200 bg-white`}
+        className={`lg:hidden ${isMenuOpen ? "block" : "hidden"} border-t border-line bg-canvas`}
       >
         <Container className="flex flex-col gap-1 py-4">
           {siteConfig.nav.map((item) => (
@@ -81,7 +85,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               onClick={() => setIsMenuOpen(false)}
-              className="rounded-lg px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+              className="px-3 py-3 text-base font-medium text-ink-800 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-700"
             >
               {item.label}
             </Link>

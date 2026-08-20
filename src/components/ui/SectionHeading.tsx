@@ -11,14 +11,14 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "left",
   tone = "dark",
   id,
 }: SectionHeadingProps) {
   const alignClasses = align === "center" ? "text-center mx-auto" : "text-left";
-  const titleColor = tone === "light" ? "text-white" : "text-navy-950";
-  const descriptionColor = tone === "light" ? "text-slate-300" : "text-slate-600";
-  const eyebrowColor = tone === "light" ? "text-teal-300" : "text-teal-700";
+  const titleColor = tone === "light" ? "text-canvas" : "text-ink-950";
+  const descriptionColor = tone === "light" ? "text-line" : "text-ink-700";
+  const eyebrowColor = tone === "light" ? "text-accent-300" : "text-accent-700";
 
   return (
     <div className={`max-w-2xl ${alignClasses}`}>
@@ -29,12 +29,12 @@ export function SectionHeading({
       ) : null}
       <h2
         id={id}
-        className={`mt-3 text-3xl font-bold tracking-tight sm:text-4xl ${titleColor}`}
+        className={`mt-3 text-3xl font-semibold tracking-tight sm:text-4xl ${titleColor}`}
       >
         {title}
       </h2>
       {description ? (
-        <p className={`mt-4 text-lg leading-relaxed ${descriptionColor}`}>
+        <p className={`mt-4 max-w-prose text-lg leading-relaxed ${descriptionColor}`}>
           {description}
         </p>
       ) : null}

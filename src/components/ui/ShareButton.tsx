@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Share2 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { CheckIcon, ShareIcon } from "@/components/ui/icons";
 
 type ShareButtonProps = {
   title: string;
@@ -38,12 +38,12 @@ export function ShareButton({ title, text, url }: ShareButtonProps) {
     <button
       type="button"
       onClick={handleShare}
-      className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-teal-600"
+      className="inline-flex items-center gap-2 border border-line px-3 py-1.5 text-sm font-medium text-ink-800 transition-colors hover:border-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent-700"
     >
       {copied ? (
-        <Check className="size-4 text-teal-700" aria-hidden="true" />
+        <CheckIcon className="size-3.5 text-accent-700" aria-hidden="true" />
       ) : (
-        <Share2 className="size-4" aria-hidden="true" />
+        <ShareIcon className="size-3.5" aria-hidden="true" />
       )}
       <span role="status" aria-live="polite">
         {copied ? "Enlace copiado" : "Compartir"}

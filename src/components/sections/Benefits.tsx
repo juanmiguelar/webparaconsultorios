@@ -1,38 +1,35 @@
-import { BadgeCheck, Gauge, Globe2, MessageCircle, Search, Smartphone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const benefits = [
   {
-    icon: BadgeCheck,
+    number: "01",
     title: "Presencia profesional",
     description: "Un sitio que represente adecuadamente la calidad del consultorio.",
   },
   {
-    icon: Search,
+    number: "02",
     title: "Preparado para Google",
-    description:
-      "Estructura semántica, metadata y buenas prácticas técnicas de SEO.",
+    description: "Estructura semántica, metadata y buenas prácticas técnicas de SEO.",
   },
   {
-    icon: Smartphone,
+    number: "03",
     title: "Diseñado para celular",
     description: "Excelente experiencia desde dispositivos móviles.",
   },
   {
-    icon: MessageCircle,
+    number: "04",
     title: "Contacto sencillo",
     description:
       "WhatsApp y otras formas de contacto visibles para potenciales pacientes.",
   },
   {
-    icon: Gauge,
+    number: "05",
     title: "Página rápida",
-    description:
-      "Optimización de imágenes, fuentes, JavaScript y Core Web Vitals.",
+    description: "Optimización de imágenes, fuentes, JavaScript y Core Web Vitals.",
   },
   {
-    icon: Globe2,
+    number: "06",
     title: "Tu espacio en internet",
     description:
       "Una presencia digital que no dependa exclusivamente de una red social.",
@@ -41,7 +38,7 @@ const benefits = [
 
 export function Benefits() {
   return (
-    <section id="beneficios" className="bg-white py-20 sm:py-28">
+    <section id="beneficios" className="bg-canvas py-20 sm:py-28">
       <Container>
         <SectionHeading
           eyebrow="Beneficios"
@@ -49,21 +46,18 @@ export function Benefits() {
           description="Diseñada para generar confianza y facilitar el contacto, con buenas prácticas técnicas desde el primer día."
         />
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {benefits.map(({ icon: Icon, title, description }) => (
-            <div
-              key={title}
-              className="group rounded-2xl border border-slate-200 p-6 transition-colors hover:border-teal-200 hover:bg-teal-50/40"
-            >
-              <span className="flex size-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700 transition-colors group-hover:bg-teal-100">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-navy-950">
-                {title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                {description}
-              </p>
+        <div className="mt-12 grid gap-x-12 gap-y-0 sm:grid-cols-2">
+          {benefits.map(({ number, title, description }) => (
+            <div key={number} className="flex gap-5 border-t border-line py-6">
+              <span className="font-display text-xl text-ink-600">{number}</span>
+              <div>
+                <h3 className="font-display text-base font-semibold text-ink-950">
+                  {title}
+                </h3>
+                <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-ink-700">
+                  {description}
+                </p>
+              </div>
             </div>
           ))}
         </div>

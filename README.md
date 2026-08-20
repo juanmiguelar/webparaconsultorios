@@ -97,32 +97,45 @@ construyen a partir de esta variable.
 ```txt
 src/
   app/
-    page.tsx                    # Homepage
-    layout.tsx                  # Metadata global, fuentes, GA4, Organization schema
-    robots.ts / sitemap.ts      # SEO técnico
-    llms.txt/route.ts           # Resumen del sitio para herramientas de IA
-    paginas-web-consultorios/   # Hub del clúster de desarrollo web
-    paginas-web-dentistas/      # Spoke
-    paginas-web-psicologos/     # Spoke
-    paginas-web-fisioterapeutas/# Spoke
-    paginas-web-nutricionistas/ # Spoke
-    seo-consultorios/           # Página del clúster de visibilidad
+    (marketing)/               # Root layout con Header/Footer/StickyWhatsApp/GA4 —
+      layout.tsx                # todas las páginas reales del sitio viven aquí
+      page.tsx                  # Homepage
+      paginas-web-consultorios/ # Hub del clúster de desarrollo web
+      paginas-web-dentistas/    # Spoke
+      paginas-web-psicologos/   # Spoke
+      paginas-web-fisioterapeutas/ # Spoke
+      paginas-web-nutricionistas/  # Spoke
+      seo-consultorios/         # Página del clúster de visibilidad
+      politica-privacidad/      # Legal
+      terminos/                 # Legal
+    (demo)/                    # Root layout DISTINTO (sin Header/Footer propios) —
+      layout.tsx                 # solo un banner "Concepto demostrativo" + noindex
+      demo/dental/               # Demo ficticia: página de un consultorio dental
+      demo/psicologia/           # Demo ficticia: página de un consultorio de psicología
+    robots.ts / sitemap.ts     # SEO técnico (fuera de los grupos, aplican a todo el sitio)
+    llms.txt/route.ts          # Resumen del sitio para herramientas de IA
   components/
+    demo/DemoSite.tsx  # Plantilla del sitio ficticio usada por /demo/* y por las
+                        # previews reales embebidas en Hero/Features
     layout/       # Header, Footer
     sections/     # Secciones de la landing (Hero, Benefits, FAQ, etc.)
     ui/           # Componentes reutilizables (Button, WhatsAppButton,
                   # Breadcrumbs, KeyTakeaways, InlineFAQ, ShareButton,
-                  # StickyWhatsApp, ArticleSection, RelatedLinks, ...)
+                  # StickyWhatsApp, ArticleSection, RelatedLinks, MediaFrame, ...)
     seo/          # OrganizationSchema, FAQSchema, BreadcrumbSchema
   config/
     site.ts       # Configuración central del negocio (WhatsApp, fundadores, nav)
     seo-pages.ts  # Fuente única de verdad de las páginas indexables (título,
                   # descripción, H1, intención de búsqueda, prioridad de sitemap)
   lib/            # whatsapp.ts, seo.ts (metadata builder), analytics.ts,
-                  # faq-data.ts, text.ts
+                  # faq-data.ts, demo-data.ts, text.ts
 scripts/
   seo-audit.mjs   # Auditoría estática de src/config/seo-pages.ts (npm run seo:audit)
 ```
+
+Las páginas bajo `/demo/*` son conceptos ilustrativos (negocios ficticios, sin
+testimonios ni datos reales), marcadas `noindex` y excluidas del sitemap — se usan
+como evidencia visual real del producto, no como screenshots o clientes reales.
 
 ## Updating business information
 
@@ -256,3 +269,10 @@ queda como paso manual tuyo.
 [llmstxt.org](https://llmstxt.org). Es una convención emergente y **no** un factor de
 ranking oficial de Google — se mantiene como ayuda de descubrimiento para
 herramientas de IA, nada más.
+
+## Legal
+
+`/politica-privacidad` y `/terminos` describen honestamente lo que el sitio hace hoy
+(sin base de datos propia, GA4 opcional, enlaces a WhatsApp). **No son documentos
+legales definitivos**: revísalos con asesoría legal antes de depender de ellos para
+cumplimiento normativo.

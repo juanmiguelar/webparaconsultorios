@@ -6,18 +6,18 @@ import { faqs } from "@/lib/faq-data";
 
 export function FAQ() {
   return (
-    <section id="faq" className="bg-slate-50 py-20 sm:py-28">
+    <section id="faq" className="bg-canvas py-20 sm:py-28">
       <Container>
         <SectionHeading
           eyebrow="Preguntas frecuentes"
           title="Lo que normalmente nos preguntan"
         />
 
-        <div className="mx-auto mt-14 max-w-3xl">
+        <div className="mt-12 max-w-2xl">
           <InlineFAQ items={faqs} />
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-10">
           <WhatsAppButton label="Escríbenos por WhatsApp" source="faq" />
         </div>
       </Container>

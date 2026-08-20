@@ -3,12 +3,12 @@ import { Container } from "@/components/ui/Container";
 
 type ArticleSectionProps = {
   children: ReactNode;
-  tone?: "white" | "slate";
+  tone?: "canvas" | "surface";
   className?: string;
 };
 
-export function ArticleSection({ children, tone = "white", className = "" }: ArticleSectionProps) {
-  const bg = tone === "slate" ? "bg-slate-50" : "bg-white";
+export function ArticleSection({ children, tone = "canvas", className = "" }: ArticleSectionProps) {
+  const bg = tone === "surface" ? "bg-surface" : "bg-canvas";
 
   return (
     <section className={`${bg} py-12 sm:py-16 ${className}`}>

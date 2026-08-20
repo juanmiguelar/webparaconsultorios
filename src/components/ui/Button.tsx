@@ -5,19 +5,19 @@ type Variant = "primary" | "secondary" | "outline" | "ghost";
 type Size = "md" | "lg";
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-teal-600 disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent-700 disabled:opacity-50 disabled:pointer-events-none";
 
 const variantClasses: Record<Variant, string> = {
-  primary: "bg-teal-600 text-white hover:bg-teal-700 active:bg-teal-800",
-  secondary: "bg-navy-900 text-white hover:bg-navy-800 active:bg-navy-950",
+  primary: "bg-accent-700 text-canvas hover:bg-accent-800 active:bg-accent-800",
+  secondary: "bg-ink-900 text-canvas hover:bg-ink-950 active:bg-ink-950",
   outline:
-    "border border-slate-300 text-navy-900 hover:bg-slate-50 active:bg-slate-100 bg-white",
-  ghost: "text-navy-900 hover:bg-slate-100 active:bg-slate-200",
+    "border border-line text-ink-900 hover:border-ink-700 hover:bg-surface bg-canvas",
+  ghost: "text-ink-900 hover:bg-surface",
 };
 
 const sizeClasses: Record<Size, string> = {
   md: "h-11 px-5 text-sm",
-  lg: "h-14 px-7 text-base",
+  lg: "h-12 px-7 text-base",
 };
 
 type CommonProps = {

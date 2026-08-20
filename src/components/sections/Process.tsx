@@ -4,23 +4,23 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 const steps = [
   {
-    number: "1",
+    number: "01",
     title: "Conversamos",
     description: "El profesional escribe por WhatsApp y explica qué necesita.",
   },
   {
-    number: "2",
+    number: "02",
     title: "Recopilamos la información",
     description:
       "Servicios, fotografías, ubicación, contacto, información profesional, etc.",
   },
   {
-    number: "3",
+    number: "03",
     title: "Diseñamos y desarrollamos",
     description: "Creamos una página rápida, profesional y adaptada a celulares.",
   },
   {
-    number: "4",
+    number: "04",
     title: "Publicamos",
     description:
       "Dejamos el sitio disponible en internet y preparado técnicamente para buscadores.",
@@ -29,7 +29,7 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="como-funciona" className="bg-navy-950 py-20 sm:py-28">
+    <section id="como-funciona" className="bg-ink-950 py-20 sm:py-28">
       <Container>
         <SectionHeading
           tone="light"
@@ -38,26 +38,26 @@ export function Process() {
           description="Sin formularios largos ni procesos complicados. Todo comienza con una conversación por WhatsApp."
         />
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map(({ number, title, description }) => (
+        <div className="mt-12 divide-y divide-line-dark border-t border-b border-line-dark sm:grid sm:grid-cols-2 sm:divide-y-0 sm:gap-x-12">
+          {steps.map(({ number, title, description }, index) => (
             <div
               key={number}
-              className="rounded-2xl border border-white/10 bg-white/5 p-6"
+              className={`flex gap-6 py-6 ${index < 2 ? "sm:border-b sm:border-line-dark" : ""}`}
             >
-              <span className="flex size-10 items-center justify-center rounded-full bg-teal-600 font-display text-base font-bold text-white">
-                {number}
-              </span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-white">
-                {title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
-                {description}
-              </p>
+              <span className="font-display text-2xl text-accent-300">{number}</span>
+              <div className="max-w-sm">
+                <h3 className="font-display text-lg font-semibold text-canvas">
+                  {title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-line">
+                  {description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-14 flex justify-center">
+        <div className="mt-12 flex justify-center">
           <WhatsAppButton
             label="Quiero cotizar mi página"
             source="process"

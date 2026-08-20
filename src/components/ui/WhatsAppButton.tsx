@@ -1,9 +1,9 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent, type WhatsAppClickSource } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
+import { WhatsAppIcon } from "@/components/ui/icons";
 
 type WhatsAppButtonProps = {
   label: string;
@@ -33,7 +33,7 @@ export function WhatsAppButton({
       onClick={() => trackEvent("whatsapp_click", { source })}
       aria-label={label}
     >
-      {showIcon ? <MessageCircle className="size-5" aria-hidden="true" /> : null}
+      {showIcon ? <WhatsAppIcon className="size-4" aria-hidden="true" /> : null}
       {label}
     </Button>
   );

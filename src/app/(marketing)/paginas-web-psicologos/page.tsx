@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, EyeOff, Heart, Video } from "lucide-react";
 import { seoPages } from "@/config/seo-pages";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 import { psicologosFaqs } from "@/lib/faq-data";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArticleSection } from "@/components/ui/ArticleSection";
+import { Container } from "@/components/ui/Container";
 import { KeyTakeaways } from "@/components/ui/KeyTakeaways";
 import { InlineFAQ } from "@/components/ui/InlineFAQ";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
@@ -42,11 +42,11 @@ export default function PsicologosPage() {
           />
         </div>
 
-        <h1 className="mt-6 max-w-3xl font-display text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl">
+        <h1 className="mt-6 max-w-3xl font-display text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
           {page.h1}
         </h1>
 
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-700">
           Buscar apoyo psicológico suele ser una decisión que toma tiempo. Antes de escribir,
           muchas personas quieren entender tu forma de trabajo, tus modalidades de consulta y cómo
           contactarte, sin presión y con información clara.
@@ -73,17 +73,17 @@ export default function PsicologosPage() {
         </div>
       </ArticleSection>
 
-      <ArticleSection tone="slate">
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
+      <ArticleSection tone="surface">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
           Qué necesita la web de un consultorio de psicología
         </h2>
-        <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
+        <p className="mt-4 max-w-2xl leading-relaxed text-ink-700">
           A diferencia de otros consultorios, aquí la confianza se construye principalmente con
           claridad y sobriedad: quién eres, cómo trabajas y cómo se coordina una primera consulta.
           No se trata de vender un resultado, sino de bajar la incertidumbre de dar el primer
           paso.
         </p>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-6 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
           {[
             "Descripción de tu enfoque o forma de trabajo",
             "Modalidades de consulta disponibles",
@@ -92,30 +92,28 @@ export default function PsicologosPage() {
             "Preguntas frecuentes sobre el proceso de consulta",
             "Enlaces a redes profesionales, si las utilizas",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-teal-700" aria-hidden="true" />
-              <span>{item}</span>
+            <li key={item} className="border-t border-line py-2.5 text-sm text-ink-800">
+              {item}
             </li>
           ))}
         </ul>
       </ArticleSection>
 
       <ArticleSection>
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
           Modalidades de consulta
         </h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+        <div className="mt-6 divide-y divide-line border-t border-b border-line sm:grid sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
           {modalities.map(({ title, body }) => (
-            <div key={title} className="rounded-2xl border border-slate-200 p-5">
-              <Video className="size-5 text-teal-700" aria-hidden="true" />
-              <h3 className="mt-3 font-display text-base font-semibold text-navy-950">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{body}</p>
+            <div key={title} className="py-5 sm:px-6 sm:py-0">
+              <h3 className="font-display text-base font-semibold text-ink-950">{title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-700">{body}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-sm text-slate-600">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border border-line bg-canvas p-5">
+          <p className="text-sm text-ink-700">
             ¿Quieres una página así para tu consultorio?
           </p>
           <WhatsAppButton
@@ -127,56 +125,48 @@ export default function PsicologosPage() {
         </div>
       </ArticleSection>
 
-      <ArticleSection tone="slate">
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
+      <ArticleSection tone="surface">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
           Sobre las afirmaciones clínicas
         </h2>
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5">
-          <EyeOff className="mt-0.5 size-5 shrink-0 text-navy-800" aria-hidden="true" />
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-600">
-            WebParaConsultorios es una empresa de tecnología, no un servicio de salud. El
-            contenido de tu página describe tu forma de trabajo y tus servicios; no incluye
-            promesas de resultados terapéuticos ni contenido que deba ser revisado por un colegio
-            profesional.
-          </p>
-        </div>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-700">
+          WebParaConsultorios es una empresa de tecnología, no un servicio de salud. El
+          contenido de tu página describe tu forma de trabajo y tus servicios; no incluye
+          promesas de resultados terapéuticos ni contenido que deba ser revisado por un colegio
+          profesional.
+        </p>
       </ArticleSection>
 
       <ArticleSection>
-        <div className="flex items-start gap-3">
-          <Heart className="mt-0.5 size-5 shrink-0 text-teal-700" aria-hidden="true" />
-          <div>
-            <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
-              Presencia en Google
-            </h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
-              Construimos la página con buenas prácticas técnicas de SEO para facilitar que
-              aparezca en búsquedas relevantes de tu zona. No garantizamos posiciones específicas;
-              más detalle en{" "}
-              <Link href={seoPages.seo.path} className="font-medium text-teal-700 underline hover:text-teal-800">
-                SEO para consultorios
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
+          Presencia en Google
+        </h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-ink-700">
+          Construimos la página con buenas prácticas técnicas de SEO para facilitar que
+          aparezca en búsquedas relevantes de tu zona. No garantizamos posiciones específicas;
+          más detalle en{" "}
+          <Link href={seoPages.seo.path} className="font-medium text-accent-700 underline hover:text-accent-800">
+            SEO para consultorios
+          </Link>
+          .
+        </p>
       </ArticleSection>
 
-      <ArticleSection tone="slate">
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
+      <ArticleSection tone="surface">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
           Preguntas frecuentes
         </h2>
-        <div className="mt-6 max-w-3xl">
+        <div className="mt-6 max-w-2xl">
           <InlineFAQ items={psicologosFaqs} />
         </div>
       </ArticleSection>
 
-      <ArticleSection>
-        <div className="rounded-3xl bg-navy-950 p-8 text-center sm:p-12">
-          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+      <section className="bg-ink-950 py-16 sm:py-20">
+        <Container className="text-center">
+          <h2 className="font-display text-2xl font-semibold text-canvas sm:text-3xl">
             Dale a tu consultorio una presencia clara en internet
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-slate-300">
+          <p className="mx-auto mt-3 max-w-xl text-line">
             Cuéntanos cómo trabajas y armamos una página adecuada para tu consultorio.
           </p>
           <div className="mt-6 flex justify-center">
@@ -187,11 +177,11 @@ export default function PsicologosPage() {
               size="lg"
             />
           </div>
-        </div>
-      </ArticleSection>
+        </Container>
+      </section>
 
-      <ArticleSection tone="slate">
-        <h2 className="font-display text-xl font-bold text-navy-950">Páginas relacionadas</h2>
+      <ArticleSection tone="surface">
+        <h2 className="font-display text-xl font-semibold text-ink-950">Páginas relacionadas</h2>
         <div className="mt-6">
           <RelatedLinks
             links={[

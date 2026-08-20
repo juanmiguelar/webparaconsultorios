@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { siteConfig } from "@/config/site";
 import { seoPages } from "@/config/seo-pages";
@@ -7,16 +7,16 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { StickyWhatsApp } from "@/components/ui/StickyWhatsApp";
 import { OrganizationSchema } from "@/components/seo/OrganizationSchema";
-import "./globals.css";
+import "../globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
   display: "swap",
 });
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CR" className={`${inter.variable} ${manrope.variable} h-full`}>
+    <html lang="es-CR" className={`${sourceSans.variable} ${sourceSerif.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
         <OrganizationSchema />
         <Header />

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Apple, CheckCircle2, ClipboardList, EyeOff } from "lucide-react";
 import { seoPages } from "@/config/seo-pages";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 import { nutricionistasFaqs } from "@/lib/faq-data";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArticleSection } from "@/components/ui/ArticleSection";
+import { Container } from "@/components/ui/Container";
 import { KeyTakeaways } from "@/components/ui/KeyTakeaways";
 import { InlineFAQ } from "@/components/ui/InlineFAQ";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
@@ -44,11 +44,11 @@ export default function NutricionistasPage() {
           />
         </div>
 
-        <h1 className="mt-6 max-w-3xl font-display text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl">
+        <h1 className="mt-6 max-w-3xl font-display text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
           {page.h1}
         </h1>
 
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-700">
           Quien busca un nutricionista suele comparar antes de decidir. Una página propia te
           permite explicar tus servicios y forma de trabajo con calma, en lugar de depender de una
           publicación antigua en redes sociales.
@@ -75,16 +75,16 @@ export default function NutricionistasPage() {
         </div>
       </ArticleSection>
 
-      <ArticleSection tone="slate">
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
+      <ArticleSection tone="surface">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
           Qué necesita la web de un consultorio de nutrición
         </h2>
-        <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
+        <p className="mt-4 max-w-2xl leading-relaxed text-ink-700">
           La decisión de empezar un proceso nutricional suele tomar tiempo. Antes de escribir,
           la persona quiere entender qué tipo de consulta ofreces, si atiendes de forma virtual y
           cómo se coordina la primera cita.
         </p>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-6 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
           {[
             "Servicios que ofreces y en qué consisten",
             "Modalidad de atención (presencial, virtual o ambas)",
@@ -93,36 +93,27 @@ export default function NutricionistasPage() {
             "Preguntas frecuentes sobre el proceso",
             "Enlaces a redes donde compartas contenido",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-teal-700" aria-hidden="true" />
-              <span>{item}</span>
+            <li key={item} className="border-t border-line py-2.5 text-sm text-ink-800">
+              {item}
             </li>
           ))}
         </ul>
       </ArticleSection>
 
       <ArticleSection>
-        <div className="flex items-start gap-3">
-          <Apple className="mt-0.5 size-5 shrink-0 text-teal-700" aria-hidden="true" />
-          <div>
-            <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
-              Servicios que suelen mostrarse
-            </h2>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {services.map((service) => (
-                <li
-                  key={service}
-                  className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-navy-900"
-                >
-                  {service}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
+          Servicios que suelen mostrarse
+        </h2>
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          {services.map((service) => (
+            <li key={service} className="text-sm font-medium text-ink-900">
+              {service}
+            </li>
+          ))}
+        </ul>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <p className="text-sm text-slate-600">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border border-line bg-surface p-5">
+          <p className="text-sm text-ink-700">
             ¿Quieres una página así para tu consultorio de nutrición?
           </p>
           <WhatsAppButton
@@ -134,57 +125,47 @@ export default function NutricionistasPage() {
         </div>
       </ArticleSection>
 
-      <ArticleSection tone="slate">
-        <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5">
-          <EyeOff className="mt-0.5 size-5 shrink-0 text-navy-800" aria-hidden="true" />
-          <div>
-            <h2 className="font-display text-lg font-bold text-navy-950">
-              Sobre las afirmaciones de resultados
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-              El contenido de tu página describe tus servicios y forma de trabajo. Evitamos
-              afirmaciones sobre pérdida de peso u otros resultados individuales, que dependen de
-              cada persona y no deberían prometerse en una página web.
-            </p>
-          </div>
-        </div>
+      <ArticleSection tone="surface">
+        <h2 className="font-display text-lg font-semibold text-ink-950">
+          Sobre las afirmaciones de resultados
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-700">
+          El contenido de tu página describe tus servicios y forma de trabajo. Evitamos
+          afirmaciones sobre pérdida de peso u otros resultados individuales, que dependen de
+          cada persona y no deberían prometerse en una página web.
+        </p>
       </ArticleSection>
 
       <ArticleSection>
-        <div className="flex items-start gap-3">
-          <ClipboardList className="mt-0.5 size-5 shrink-0 text-teal-700" aria-hidden="true" />
-          <div>
-            <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
-              Presencia en Google
-            </h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
-              Aplicamos buenas prácticas técnicas de SEO para facilitar que tu consultorio aparezca
-              en búsquedas relevantes de tu zona. No garantizamos posiciones específicas; más
-              detalle en{" "}
-              <Link href={seoPages.seo.path} className="font-medium text-teal-700 underline hover:text-teal-800">
-                SEO para consultorios
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
+          Presencia en Google
+        </h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-ink-700">
+          Aplicamos buenas prácticas técnicas de SEO para facilitar que tu consultorio aparezca
+          en búsquedas relevantes de tu zona. No garantizamos posiciones específicas; más
+          detalle en{" "}
+          <Link href={seoPages.seo.path} className="font-medium text-accent-700 underline hover:text-accent-800">
+            SEO para consultorios
+          </Link>
+          .
+        </p>
       </ArticleSection>
 
-      <ArticleSection tone="slate">
-        <h2 className="font-display text-2xl font-bold text-navy-950 sm:text-3xl">
+      <ArticleSection tone="surface">
+        <h2 className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">
           Preguntas frecuentes
         </h2>
-        <div className="mt-6 max-w-3xl">
+        <div className="mt-6 max-w-2xl">
           <InlineFAQ items={nutricionistasFaqs} />
         </div>
       </ArticleSection>
 
-      <ArticleSection>
-        <div className="rounded-3xl bg-navy-950 p-8 text-center sm:p-12">
-          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+      <section className="bg-ink-950 py-16 sm:py-20">
+        <Container className="text-center">
+          <h2 className="font-display text-2xl font-semibold text-canvas sm:text-3xl">
             Dale a tu consultorio de nutrición una presencia propia
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-slate-300">
+          <p className="mx-auto mt-3 max-w-xl text-line">
             Cuéntanos qué servicios ofreces y armamos una página adecuada para tu consultorio.
           </p>
           <div className="mt-6 flex justify-center">
@@ -195,11 +176,11 @@ export default function NutricionistasPage() {
               size="lg"
             />
           </div>
-        </div>
-      </ArticleSection>
+        </Container>
+      </section>
 
-      <ArticleSection tone="slate">
-        <h2 className="font-display text-xl font-bold text-navy-950">Páginas relacionadas</h2>
+      <ArticleSection>
+        <h2 className="font-display text-xl font-semibold text-ink-950">Páginas relacionadas</h2>
         <div className="mt-6">
           <RelatedLinks
             links={[
